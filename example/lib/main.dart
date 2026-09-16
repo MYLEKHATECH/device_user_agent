@@ -6,16 +6,149 @@ void main() {
   runApp(const MyApp());
 }
 
+// iOS/macOS system blue — the one true accent colour on Apple platforms.
+var _systemBlue = Colors.green;
+
+ThemeData _appleTheme({required Brightness brightness}) {
+  final isDark = brightness == Brightness.dark;
+
+  // ── Palette ────────────────────────────────────────────────────────────────
+  // Mirrors UIColor.systemBackground / secondarySystemBackground hierarchy.
+  final background  = isDark ? const Color(0xFF000000) : const Color(0xFFF2F2F7);
+  final surface     = isDark ? const Color(0xFF1C1C1E) : const Color(0xFFFFFFFF);
+  final surfaceVar  = isDark ? const Color(0xFF2C2C2E) : const Color(0xFFE5E5EA);
+  final onSurface   = isDark ? const Color(0xFFFFFFFF) : const Color(0xFF000000);
+  final onSurfaceVar = isDark ? const Color(0xFF8E8E93) : const Color(0xFF6C6C70);
+  final outline     = isDark ? const Color(0xFF38383A) : const Color(0xFFC6C6C8);
+
+  final colorScheme = ColorScheme(
+    brightness: brightness,
+    primary: _systemBlue,
+    onPrimary: Colors.white,
+    primaryContainer: _systemBlue.withValues(alpha: 0.12),
+    onPrimaryContainer: _systemBlue,
+    secondary: onSurfaceVar,
+    onSecondary: surface,
+    secondaryContainer: surfaceVar,
+    onSecondaryContainer: onSurface,
+    tertiary: onSurfaceVar,
+    onTertiary: surface,
+    tertiaryContainer: surfaceVar,
+    onTertiaryContainer: onSurface,
+    error: const Color(0xFFFF3B30),
+    onError: Colors.white,
+    errorContainer: const Color(0xFFFF3B30).withValues(alpha: 0.12),
+    onErrorContainer: const Color(0xFFFF3B30),
+    surface: surface,
+    onSurface: onSurface,
+    surfaceContainerHighest: surfaceVar,
+    onSurfaceVariant: onSurfaceVar,
+    outline: outline,
+    outlineVariant: outline.withValues(alpha: 0.5),
+    shadow: Colors.black,
+    scrim: Colors.black,
+    inverseSurface: onSurface,
+    onInverseSurface: surface,
+    inversePrimary: _systemBlue,
+  );
+
+  // ── Typography — SF Pro via the default system font on Apple platforms ─────
+  // Flutter picks ".SF Pro Text" / ".SF Pro Display" automatically when
+  // fontFamily is null on iOS/macOS; we only need to set sizes and weights.
+  const labelLarge  = TextStyle(fontSize: 17, fontWeight: FontWeight.w600, letterSpacing: -0.4);
+  const bodyMedium  = TextStyle(fontSize: 17, fontWeight: FontWeight.w400, letterSpacing: -0.4);
+  const bodySmall   = TextStyle(fontSize: 15, fontWeight: FontWeight.w400, letterSpacing: -0.2);
+  const labelSmall  = TextStyle(fontSize: 13, fontWeight: FontWeight.w400, letterSpacing: -0.1);
+  const displayLarge = TextStyle(fontSize: 34, fontWeight: FontWeight.w700, letterSpacing: 0.4);
+  const titleLarge  = TextStyle(fontSize: 22, fontWeight: FontWeight.w700, letterSpacing: -0.5);
+  const titleMedium = TextStyle(fontSize: 17, fontWeight: FontWeight.w600, letterSpacing: -0.4);
+  const titleSmall  = TextStyle(fontSize: 15, fontWeight: FontWeight.w600, letterSpacing: -0.2);
+
+  return ThemeData(
+    useMaterial3: true,
+    brightness: brightness,
+    colorScheme: colorScheme,
+    scaffoldBackgroundColor: background,
+
+    // ── AppBar ───────────────────────────────────────────────────────────────
+    // macOS/iOS: translucent, no elevation, title centred on iOS.
+    appBarTheme: AppBarTheme(
+      backgroundColor: surface.withValues(alpha: 0.9),
+      foregroundColor: onSurface,
+      elevation: 0,
+      scrolledUnderElevation: 0.5,
+      shadowColor: outline,
+      centerTitle: true,
+      titleTextStyle: titleMedium.copyWith(color: onSurface),
+      iconTheme: IconThemeData(color: _systemBlue),
+    ),
+
+    // ── Card ─────────────────────────────────────────────────────────────────
+    // Apple: flat inset-grouped cards, no Material shadow.
+    cardTheme: CardThemeData(
+      color: surface,
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: BorderSide(color: outline, width: 0.5),
+      ),
+      margin: EdgeInsets.zero,
+    ),
+
+    // ── Divider ──────────────────────────────────────────────────────────────
+    dividerTheme: DividerThemeData(color: outline, thickness: 0.5, space: 0),
+
+    // ── ListTile ─────────────────────────────────────────────────────────────
+    listTileTheme: ListTileThemeData(
+      tileColor: surface,
+      iconColor: _systemBlue,
+      titleTextStyle: bodyMedium.copyWith(color: onSurface),
+      subtitleTextStyle: bodySmall.copyWith(color: onSurfaceVar),
+    ),
+
+    // ── TextButton / ElevatedButton ──────────────────────────────────────────
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(
+        foregroundColor: _systemBlue,
+        textStyle: bodyMedium,
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      ),
+    ),
+    elevatedButtonTheme: ElevatedButtonThemeData(
+      style: ElevatedButton.styleFrom(
+        backgroundColor: _systemBlue,
+        foregroundColor: Colors.white,
+        elevation: 0,
+        textStyle: labelLarge,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+      ),
+    ),
+
+    // ── Typography ───────────────────────────────────────────────────────────
+    textTheme: TextTheme(
+      displayLarge: displayLarge.copyWith(color: onSurface),
+      titleLarge:   titleLarge.copyWith(color: onSurface),
+      titleMedium:  titleMedium.copyWith(color: onSurface),
+      titleSmall:   titleSmall.copyWith(color: onSurface),
+      bodyLarge:    bodyMedium.copyWith(color: onSurface),
+      bodyMedium:   bodyMedium.copyWith(color: onSurface),
+      bodySmall:    bodySmall.copyWith(color: onSurfaceVar),
+      labelLarge:   labelLarge.copyWith(color: onSurface),
+      labelSmall:   labelSmall.copyWith(color: onSurfaceVar),
+    ),
+  );
+}
+
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Device User Agent',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-        useMaterial3: true,
-      ),
+      theme: _appleTheme(brightness: Brightness.light),
+      darkTheme: _appleTheme(brightness: Brightness.dark),
+      themeMode: ThemeMode.system,
       home: const HomePage(),
     );
   }
